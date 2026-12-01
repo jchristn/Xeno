@@ -26,6 +26,7 @@
   <ItemGroup>
     <EmbeddedResource Include="..\..\assets\logo.png" LogicalName="Xeno.Desktop.Common.logo.png" />
     <EmbeddedResource Include="..\..\assets\logo.ico" LogicalName="Xeno.Desktop.Common.logo.ico" />
+    <EmbeddedResource Include="..\..\assets\tray-macos.png" LogicalName="Xeno.Desktop.Common.tray-macos.png" />
   </ItemGroup>
 
   <!-- Inter (SIL Open Font License) is bundled so the desktop app and tray render the same on every OS, including

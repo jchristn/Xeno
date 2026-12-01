@@ -42,6 +42,31 @@ namespace Test.Shared
                     Check(settings.Runners.Count == 1, "Duplicates were added.");
                     ExpectThrows<ArgumentException>(() => ProviderConfiguration.AddProvider(settings, new ClientRunnerSettings { Name = "vllm", ApiType = "OpenAICompatible", Endpoint = "http://127.0.0.1:8000", AllowModelManagement = true }));
                 }),
+                Case(suite, "MacTrayIconIsMonochromeTemplate", "The macOS tray icon is a black-and-transparent template silhouette with the eyes cut out", () =>
+                {
+                    string path = Path.Combine(RepositoryRoot(), "assets", "tray-macos.png");
+                    using (SkiaSharp.SKBitmap? icon = SkiaSharp.SKBitmap.Decode(path))
+                    {
+                        Check(icon != null, "assets/tray-macos.png is missing or not a PNG.");
+                        Check(icon!.Height >= 32 && icon.Height <= 128 && icon.Width <= icon.Height, "The tray icon must be a portrait silhouette 32 to 128 px tall, not " + icon.Width + "x" + icon.Height + ".");
+                        int opaque = 0;
+                        for (int y = 0; y < icon.Height; y++)
+                        {
+                            for (int x = 0; x < icon.Width; x++)
+                            {
+                                SkiaSharp.SKColor color = icon.GetPixel(x, y);
+                                if (color.Alpha == 0) continue;
+                                Check(color.Red == 0 && color.Green == 0 && color.Blue == 0, "The tray icon must be monochrome; found color " + color + " at " + x + "," + y + ".");
+                                if (color.Alpha == 255) opaque++;
+                            }
+                        }
+
+                        Check(opaque > icon.Width * icon.Height / 3, "The tray icon silhouette is too sparse.");
+                        int eyeRow = icon.Height * 55 / 100;
+                        Check(icon.GetPixel(icon.Width / 2, eyeRow).Alpha == 255, "The face between the eyes must be filled.");
+                        Check(icon.GetPixel(icon.Width * 28 / 100, eyeRow).Alpha < 128 && icon.GetPixel(icon.Width * 72 / 100, eyeRow).Alpha < 128, "The eyes must be cut out of the silhouette.");
+                    }
+                }),
                 Case(suite, "ProviderUpdateRenamesAndGuardsModelManagement", "Provider update renames and keeps model management Ollama-only", () =>
                 {
                     ClientSettings settings = EmptySettings();
@@ -711,6 +736,18 @@ namespace Test.Shared
         private static TestCaseDescriptor AsyncCase(string suite, string id, string name, Func<Task> body)
         {
             return new TestCaseDescriptor(suite, id, name, executeAsync: delegate { return body(); });
+        }
+
+        private static string RepositoryRoot()
+        {
+            DirectoryInfo? directory = new DirectoryInfo(AppContext.BaseDirectory);
+            while (directory != null)
+            {
+                if (File.Exists(Path.Combine(directory.FullName, "src", "Xeno.sln"))) return directory.FullName;
+                directory = directory.Parent;
+            }
+
+            throw new DirectoryNotFoundException("Unable to locate the repository root containing src/Xeno.sln.");
         }
 
         private static ClientSettings EmptySettings()

@@ -2,11 +2,11 @@
 
 <img src="assets/logo.png" alt="Xeno logo" width="192" height="192">
 
-**Version:** v0.4.1
+**Version:** v0.4.2
 
 **Status:** ALPHA
 
-Xeno v0.4.1 is an alpha release. APIs, configuration files, dashboard workflows, Docker deployment details, SDKs, and client commands may change before a stable release.
+Xeno v0.4.2 is an alpha release. APIs, configuration files, dashboard workflows, Docker deployment details, SDKs, and client commands may change before a stable release.
 
 Xeno is an AI control plane for turning distributed computers into a shared model-serving network. A lightweight client runs on laptops, desktops, workstations, and servers, advertises the machine's available providers and models, and maintains a persistent WebSocket connection to the Xeno server. The server exposes OpenAI-compatible APIs and routes requests to connected clients that can service the selected model.
 

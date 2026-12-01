@@ -184,11 +184,15 @@ namespace Xeno.Tray
             if (_Menus == null) return;
             _Tray = new TrayIcon
             {
-                Icon = XenoAssets.LoadWindowIcon(),
+                Icon = XenoAssets.LoadTrayIcon(),
                 ToolTipText = XenoProduct.TrayName,
                 Menu = _Menus.Build(XenoMenuLayout.TrayMenu(), false),
                 IsVisible = true
             };
+            // The macOS menu bar takes a monochrome template image, which macOS tints for light and dark menu bars (and the
+            // highlighted state). Windows and Linux keep the full-color logo.
+            if (OperatingSystem.IsMacOS()) MacOSProperties.SetIsTemplateIcon(_Tray, true);
+
             _Tray.Clicked += (sender, args) =>
             {
                 // On Windows and Linux a click opens the desktop app; on macOS a click opens the menu.
