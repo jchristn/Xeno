@@ -221,8 +221,8 @@ Seeded alpha credentials:
 
 The Docker images are:
 
-- `jchristn77/xeno-server:v0.4.1`
-- `jchristn77/xeno-dashboard:v0.4.1`
+- `jchristn77/xeno-server:v0.4.2`
+- `jchristn77/xeno-dashboard:v0.4.2`
 - `jchristn77/netledger:v4.0.0`
 - `jchristn77/netledger-archive:v4.0.0`
 - `jchristn77/netledger-ui:v4.0.0`
@@ -239,18 +239,18 @@ To rebuild and push images on Windows:
 
 ```powershell
 docker login
-build-server.bat v0.4.1
-build-dashboard.bat v0.4.1
-build-all.bat v0.4.1
+build-server.bat v0.4.2
+build-dashboard.bat v0.4.2
+build-all.bat v0.4.2
 ```
 
 On macOS or Linux:
 
 ```bash
 docker login
-./build-server.sh v0.4.1
-./build-dashboard.sh v0.4.1
-./build-all.sh v0.4.1
+./build-server.sh v0.4.2
+./build-dashboard.sh v0.4.2
+./build-all.sh v0.4.2
 ```
 
 `build-all.bat` and `build-all.sh` delegate to the server and dashboard build scripts and pass the requested image tag through to both. Every build script tags the image with both the requested tag and `latest`. The `.sh` scripts use `docker buildx` to build and push multi-architecture (`linux/amd64`, `linux/arm64`) images. `build-local-dashboard.bat` / `build-local-dashboard.sh` build the local client dashboard bundle embedded in the `xeno` tool.
