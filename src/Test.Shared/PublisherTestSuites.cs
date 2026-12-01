@@ -196,6 +196,41 @@ namespace Test.Shared
 
                     return Task.CompletedTask;
                 }),
+                new TestCaseDescriptor(suite, "FileWalkSkipsSymlinks", "Staging sizes and asset lookups do not follow symbolic links, such as the .dmg's Applications link", executeAsync: delegate
+                {
+                    string directory = Path.Combine(Path.GetTempPath(), "xeno-publisher-" + Guid.NewGuid().ToString("N"));
+                    string stage = Path.Combine(directory, "stage");
+                    string elsewhere = Path.Combine(directory, "elsewhere");
+                    Directory.CreateDirectory(Path.Combine(stage, "Xeno.app", "Contents"));
+                    Directory.CreateDirectory(elsewhere);
+                    try
+                    {
+                        File.WriteAllBytes(Path.Combine(stage, "note.txt"), new byte[10]);
+                        File.WriteAllBytes(Path.Combine(stage, "Xeno.app", "Contents", "binary"), new byte[100]);
+                        File.WriteAllBytes(Path.Combine(elsewhere, "big.bin"), new byte[5000]);
+                        File.WriteAllBytes(Path.Combine(elsewhere, "xeno-asset.pkg"), new byte[1]);
+                        try
+                        {
+                            Directory.CreateSymbolicLink(Path.Combine(stage, "Applications"), elsewhere);
+                            File.CreateSymbolicLink(Path.Combine(stage, "linked.bin"), Path.Combine(elsewhere, "big.bin"));
+                        }
+                        catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
+                        {
+                            // Windows without Developer Mode cannot create symbolic links; the walk has nothing to skip there.
+                            return Task.CompletedTask;
+                        }
+
+                        Check(FileSystemUtil.Size(stage) == 110, "Size followed a symbolic link: " + FileSystemUtil.Size(stage) + " bytes, expected 110.");
+                        Check(FileSystemUtil.Files(stage).Count() == 2, "Files returned entries through a symbolic link.");
+                        Check(!FileSystemUtil.Files(stage).Any(file => file.Name == "xeno-asset.pkg"), "Files found an asset through the Applications link.");
+                    }
+                    finally
+                    {
+                        Directory.Delete(directory, true);
+                    }
+
+                    return Task.CompletedTask;
+                }),
                 new TestCaseDescriptor(suite, "ChecksumsAndOptions", "SHA256SUMS lists every file in name order; options and runtime selection parse as documented", executeAsync: delegate
                 {
                     string directory = Path.Combine(Path.GetTempPath(), "xeno-publisher-" + Guid.NewGuid().ToString("N"));

@@ -161,7 +161,7 @@ namespace Xeno.Publisher.Channels
         /// <exception cref="PublisherException">The file is not there.</exception>
         public string RequireAsset(string fileName, string producer)
         {
-            string? hit = Directory.GetFiles(OutputDir, fileName, SearchOption.AllDirectories).FirstOrDefault();
+            string? hit = FileSystemUtil.Files(OutputDir).Where(file => file.Name == fileName).Select(file => file.FullName).FirstOrDefault();
             if (hit == null) throw new PublisherException("Expected " + fileName + " in " + OutputDir + ". Run the '" + producer + "' channel first (in CI, download its artifacts into the output directory).");
             return hit;
         }

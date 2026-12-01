@@ -1,5 +1,6 @@
 namespace Xeno.Publisher
 {
+    using System.Collections.Generic;
     using System.IO;
 
     /// <summary>
@@ -41,21 +42,43 @@ namespace Xeno.Publisher
         }
 
         /// <summary>
-        /// Total size in bytes of every file under a directory.
+        /// Total size in bytes of every file under a directory. Symbolic links are not counted or followed.
         /// </summary>
         /// <param name="path">Directory.</param>
         /// <returns>Size in bytes, or 0 when the directory does not exist.</returns>
         public static long Size(string path)
         {
-            if (!Directory.Exists(path)) return 0;
             long total = 0;
-            foreach (string file in Directory.GetFiles(path, "*", SearchOption.AllDirectories))
+            foreach (FileInfo file in Files(path))
             {
-                FileInfo info = new FileInfo(file);
-                if (info.LinkTarget == null) total += info.Length;
+                total += file.Length;
             }
 
             return total;
+        }
+
+        /// <summary>
+        /// Every regular file under a directory, recursively, without following symbolic links. .NET's
+        /// <see cref="SearchOption.AllDirectories"/> follows links to directories on macOS and Linux, so a staged
+        /// <c>Applications -> /Applications</c> link (the .dmg's drag target) would walk the whole of /Applications,
+        /// which on a CI runner with several Xcodes runs the job out of memory.
+        /// </summary>
+        /// <param name="path">Directory.</param>
+        /// <returns>Files, or none when the directory does not exist.</returns>
+        public static IEnumerable<FileInfo> Files(string path)
+        {
+            if (!Directory.Exists(path)) yield break;
+            Stack<DirectoryInfo> pending = new Stack<DirectoryInfo>();
+            pending.Push(new DirectoryInfo(path));
+            while (pending.Count > 0)
+            {
+                foreach (FileSystemInfo entry in pending.Pop().EnumerateFileSystemInfos())
+                {
+                    if (entry.LinkTarget != null) continue;
+                    if (entry is DirectoryInfo directory) pending.Push(directory);
+                    else if (entry is FileInfo file) yield return file;
+                }
+            }
         }
 
         /// <summary>
