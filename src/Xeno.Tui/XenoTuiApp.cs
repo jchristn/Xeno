@@ -565,6 +565,12 @@ namespace Xeno.Tui
                     continue;
                 }
 
+                if (entry.Kind == XenoMenuEntryKindEnum.Label)
+                {
+                    dropdown.Add(new MenuItem(prefix + entry.Header) { Enabled = false });
+                    continue;
+                }
+
                 if (entry.Kind == XenoMenuEntryKindEnum.Submenu)
                 {
                     AddMenuItems(dropdown, entry.Children, entry.Header + ": ");

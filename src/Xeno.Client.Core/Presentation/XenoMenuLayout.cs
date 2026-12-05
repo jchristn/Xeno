@@ -133,13 +133,14 @@ namespace Xeno.Client.Presentation
         }
 
         /// <summary>
-        /// The tray menu: status line, launchers for every front end, client control, and quit.
+        /// The tray menu: version line, status line, launchers for every front end, client control, and quit.
         /// </summary>
         /// <returns>Entries.</returns>
         public static List<XenoMenuEntry> TrayMenu()
         {
             return new List<XenoMenuEntry>
             {
+                XenoMenuEntry.Label(TrayVersionLine()),
                 XenoMenuEntry.StatusLine(),
                 XenoMenuEntry.Separator(),
                 XenoMenuEntry.Item("Open Xeno Desktop", XenoCommandEnum.OpenDesktopApp),
@@ -154,6 +155,15 @@ namespace Xeno.Client.Presentation
                 XenoMenuEntry.Item("About Xeno Agent", XenoCommandEnum.About),
                 XenoMenuEntry.Item("Quit Xeno", XenoCommandEnum.Quit)
             };
+        }
+
+        /// <summary>
+        /// The tray menu's first line: the agent's name and running version, like the Mux and Armada trays.
+        /// </summary>
+        /// <returns>Version line, for example "Xeno Agent 0.4.2".</returns>
+        public static string TrayVersionLine()
+        {
+            return Xeno.Client.Hosting.XenoProduct.TrayName + " " + Xeno.Client.Hosting.XenoProduct.Version;
         }
 
         /// <summary>

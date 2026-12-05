@@ -106,6 +106,16 @@ namespace Xeno.Client.Presentation
         }
 
         /// <summary>
+        /// Create a disabled line showing fixed text.
+        /// </summary>
+        /// <param name="header">Text.</param>
+        /// <returns>Entry.</returns>
+        public static XenoMenuEntry Label(string header)
+        {
+            return new XenoMenuEntry { Kind = XenoMenuEntryKindEnum.Label, Header = header };
+        }
+
+        /// <summary>
         /// Enumerate this entry and every descendant.
         /// </summary>
         /// <returns>Entries, depth first.</returns>

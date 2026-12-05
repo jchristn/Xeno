@@ -31,6 +31,11 @@ namespace Xeno.Client.Presentation
         /// <summary>
         /// A disabled line showing the current client status.
         /// </summary>
-        StatusLine
+        StatusLine,
+
+        /// <summary>
+        /// A disabled line showing fixed text, such as the running version.
+        /// </summary>
+        Label
     }
 }

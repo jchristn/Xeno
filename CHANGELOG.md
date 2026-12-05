@@ -5,6 +5,7 @@
 ## [0.4.2] - 2026-12-01 (alpha)
 
 - On macOS, Xeno Agent's menu bar icon is now a monochrome silhouette of the logo (`assets/tray-macos.png`) instead of the full-color logo. It is a template image, so macOS draws it dark on a light menu bar and light on a dark one, like the system's own icons. Windows and Linux keep the full-color icon.
+- Xeno Agent's tray menu now opens with a disabled version line (for example "Xeno Agent 0.4.2") above the status line, like the Mux and Armada trays.
 - The Docker image defaults in `docker/compose.yaml` and `docker/compose.cluster.yaml` now name the current version.
 - The C#, Python, and JavaScript SDKs under `src/sdk` now carry the Xeno version (0.4.2) instead of 0.3.0.
 

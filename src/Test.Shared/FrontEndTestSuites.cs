@@ -571,7 +571,9 @@ namespace Test.Shared
                         Check(commands.Contains(required), "Tray menu is missing " + required + ".");
                     }
 
-                    Check(XenoMenuLayout.TrayMenu()[0].Kind == XenoMenuEntryKindEnum.StatusLine, "Tray menu should start with the status line.");
+                    Check(XenoMenuLayout.TrayMenu()[0].Kind == XenoMenuEntryKindEnum.Label && XenoMenuLayout.TrayMenu()[0].Header == "Xeno Agent " + Xeno.Client.Hosting.XenoProduct.Version, "Tray menu should start with the version line: " + XenoMenuLayout.TrayMenu()[0].Header);
+                    Check(XenoMenuLayout.TrayVersionLine() == "Xeno Agent " + Xeno.Core.Constants.Version, "Tray version line should carry the product version: " + XenoMenuLayout.TrayVersionLine());
+                    Check(XenoMenuLayout.TrayMenu()[1].Kind == XenoMenuEntryKindEnum.StatusLine, "Tray menu should show the status line under the version.");
                     List<string> headers = XenoMenuLayout.TrayMenu().Select(item => item.Header).ToList();
                     Check(headers.Contains("Open Xeno Desktop") && headers.Contains("Settings") && !headers.Contains("Settings...") && !headers.Contains("Open Xeno"), "Tray menu labels are wrong: " + String.Join(", ", headers));
                     Check(!commands.Contains(XenoCommandEnum.GoChat) && !commands.Contains(XenoCommandEnum.GoLocalEndpoint), "The tray menu should not offer Chat or the Local endpoint page.");

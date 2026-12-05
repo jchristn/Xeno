@@ -127,6 +127,8 @@ namespace Xeno.Desktop.Common
                     NativeMenuItem status = new NativeMenuItem { Header = _Host.StatusLine, IsEnabled = false };
                     _StatusItems.Add(status);
                     return status;
+                case XenoMenuEntryKindEnum.Label:
+                    return new NativeMenuItem { Header = entry.Header, IsEnabled = false };
                 case XenoMenuEntryKindEnum.Submenu:
                     NativeMenu submenu = new NativeMenu();
                     foreach (XenoMenuEntry child in entry.Children) submenu.Items.Add(BuildItem(child, withShortcuts));
