@@ -186,7 +186,8 @@ also change it on the **General** page. To try everything against a throwaway lo
 
 On macOS the desktop app appears as **Xeno** in the menu bar, with an application menu (About Xeno, Settings), plus
 File, Edit, View, Client, Window, and Help menus. The Xeno Agent's menu bar icon opens the desktop app, opens the
-terminal app in a new Terminal window, opens the web dashboard, and starts or stops the client. See
+terminal app in a new Terminal window, opens the web dashboard, starts or stops the client, and has a Help menu
+with the documentation, what's new, issue reporting, and the Xeno Discord. See
 [DESKTOP_AND_TERMINAL.md](../archive/DESKTOP_AND_TERMINAL.md) for pages and keyboard shortcuts.
 
 ## Start On Login

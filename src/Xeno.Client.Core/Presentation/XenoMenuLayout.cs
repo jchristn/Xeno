@@ -124,8 +124,9 @@ namespace Xeno.Client.Presentation
                 XenoMenuEntry.Item("Keyboard Shortcuts", XenoCommandEnum.KeyboardShortcuts, desktop ? "/" : "F1"),
                 XenoMenuEntry.Separator(),
                 XenoMenuEntry.Item("Xeno Documentation", XenoCommandEnum.Documentation),
+                XenoMenuEntry.Item("What's New", XenoCommandEnum.Changelog),
                 XenoMenuEntry.Item("Report an Issue...", XenoCommandEnum.ReportIssue),
-                XenoMenuEntry.Item("Xeno Community (Discord)", XenoCommandEnum.Community),
+                XenoMenuEntry.Item("Join the Discord Server", XenoCommandEnum.Community),
                 macDesktop ? null : XenoMenuEntry.Separator(),
                 macDesktop ? null : XenoMenuEntry.Item("About Xeno", XenoCommandEnum.About)));
 
@@ -133,7 +134,8 @@ namespace Xeno.Client.Presentation
         }
 
         /// <summary>
-        /// The tray menu: version line, status line, launchers for every front end, client control, and quit.
+        /// The tray menu: version line, status line, launchers for every front end, client control, Settings, a Help
+        /// submenu (documentation, changelog, issues, Discord, logs, and the data folder), About, and Quit.
         /// </summary>
         /// <returns>Entries.</returns>
         public static List<XenoMenuEntry> TrayMenu()
@@ -146,14 +148,35 @@ namespace Xeno.Client.Presentation
                 XenoMenuEntry.Item("Open Xeno Desktop", XenoCommandEnum.OpenDesktopApp),
                 XenoMenuEntry.Item("Open Xeno Terminal", XenoCommandEnum.OpenTerminalApp),
                 XenoMenuEntry.Item("Open Web Dashboard", XenoCommandEnum.OpenWebDashboard),
-                XenoMenuEntry.Item("Settings", XenoCommandEnum.Settings),
                 XenoMenuEntry.Separator(),
                 XenoMenuEntry.Item("Start Client", XenoCommandEnum.StartClient),
                 XenoMenuEntry.Item("Stop Client", XenoCommandEnum.StopClient),
                 XenoMenuEntry.Item("Restart Client", XenoCommandEnum.RestartClient),
+                XenoMenuEntry.Item("Sign In...", XenoCommandEnum.SignIn),
+                XenoMenuEntry.Separator(),
+                XenoMenuEntry.Item("Settings", XenoCommandEnum.Settings),
+                XenoMenuEntry.Submenu("Help", TrayHelpMenu().ToArray()),
                 XenoMenuEntry.Separator(),
                 XenoMenuEntry.Item("About Xeno Agent", XenoCommandEnum.About),
                 XenoMenuEntry.Item("Quit Xeno", XenoCommandEnum.Quit)
+            };
+        }
+
+        /// <summary>
+        /// The tray menu's Help submenu: links first, then the local logs and data folder.
+        /// </summary>
+        /// <returns>Entries.</returns>
+        public static List<XenoMenuEntry> TrayHelpMenu()
+        {
+            return new List<XenoMenuEntry>
+            {
+                XenoMenuEntry.Item("Xeno Documentation", XenoCommandEnum.Documentation),
+                XenoMenuEntry.Item("What's New", XenoCommandEnum.Changelog),
+                XenoMenuEntry.Item("Report an Issue...", XenoCommandEnum.ReportIssue),
+                XenoMenuEntry.Item("Join the Discord Server", XenoCommandEnum.Community),
+                XenoMenuEntry.Separator(),
+                XenoMenuEntry.Item("Show Logs", XenoCommandEnum.GoLogs),
+                XenoMenuEntry.Item("Show Data Folder", XenoCommandEnum.RevealDataFolder)
             };
         }
 

@@ -49,6 +49,11 @@ namespace Xeno.Client.Hosting
         public const string CommunityUrl = "https://discord.gg/tRAN8HgvK5";
 
         /// <summary>
+        /// Changelog, opened by What's New.
+        /// </summary>
+        public const string ChangelogUrl = "https://github.com/jchristn/Xeno/blob/main/CHANGELOG.md";
+
+        /// <summary>
         /// Product version taken from the shared client library's informational version, without build metadata.
         /// </summary>
         public static string Version

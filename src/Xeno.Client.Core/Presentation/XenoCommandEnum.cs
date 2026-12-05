@@ -143,6 +143,11 @@ namespace Xeno.Client.Presentation
         /// <summary>
         /// Import models from the live inventories of the configured provider endpoints.
         /// </summary>
-        ImportModels
+        ImportModels,
+
+        /// <summary>
+        /// Open the changelog (What's New).
+        /// </summary>
+        Changelog
     }
 }

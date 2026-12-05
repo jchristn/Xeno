@@ -8,14 +8,15 @@ namespace Xeno.Tray
     using Avalonia.Controls.ApplicationLifetimes;
     using Avalonia.Themes.Fluent;
     using Avalonia.Threading;
+    using Xeno.Client;
     using Xeno.Client.Hosting;
     using Xeno.Client.Presentation;
     using Xeno.Client.Services;
     using Xeno.Desktop.Common;
 
     /// <summary>
-    /// The Xeno Agent tray application. Shows the client status, starts and stops the background worker, and launches
-    /// the desktop app, the terminal app, and the local web dashboard. Its menus come from the shared
+    /// The Xeno Agent tray application. Shows the client status, starts and stops the background worker, launches
+    /// the desktop app, the terminal app, and the local web dashboard, and links to help, the changelog, and Discord. Its menus come from the shared
     /// <see cref="XenoMenuLayout"/>; on macOS the application is named "Xeno Agent" with an application menu.
     /// </summary>
     public sealed class App : Application, IXenoMenuHost
@@ -117,7 +118,7 @@ namespace Xeno.Tray
         public bool CanExecute(XenoCommandEnum command)
         {
             if (_Busy && (command == XenoCommandEnum.StartClient || command == XenoCommandEnum.StopClient || command == XenoCommandEnum.RestartClient)) return false;
-            return XenoCommandAvailability.IsEnabled(command, _Status);
+            return XenoCommandAvailability.IsEnabledInTray(command, _Status);
         }
 
         /// <summary>
@@ -136,6 +137,13 @@ namespace Xeno.Tray
         /// <param name="command">Command.</param>
         public void Execute(XenoCommandEnum command)
         {
+            string? link = XenoCommandAvailability.LinkFor(command);
+            if (link != null)
+            {
+                _ = ReportAsync(XenoAppLauncher.OpenUrl(link));
+                return;
+            }
+
             switch (command)
             {
                 case XenoCommandEnum.OpenDesktopApp:
@@ -153,6 +161,16 @@ namespace Xeno.Tray
                     break;
                 case XenoCommandEnum.GoLocalEndpoint:
                     _ = ReportAsync(XenoAppLauncher.LaunchDesktop(XenoPageEnum.LocalEndpoint));
+                    break;
+                case XenoCommandEnum.GoLogs:
+                    _ = ReportAsync(XenoAppLauncher.LaunchDesktop(XenoPageEnum.Logs));
+                    break;
+                case XenoCommandEnum.SignIn:
+                    // The desktop app's General (server) page holds the sign-in form.
+                    _ = ReportAsync(XenoAppLauncher.LaunchDesktop(XenoPageEnum.Server));
+                    break;
+                case XenoCommandEnum.RevealDataFolder:
+                    _ = ReportAsync(XenoAppLauncher.OpenUrl(ClientSettings.SettingsDirectory));
                     break;
                 case XenoCommandEnum.Settings:
                     _ = ReportAsync(XenoAppLauncher.LaunchDesktopSettings());

@@ -579,6 +579,40 @@ namespace Test.Shared
                     Check(!commands.Contains(XenoCommandEnum.GoChat) && !commands.Contains(XenoCommandEnum.GoLocalEndpoint), "The tray menu should not offer Chat or the Local endpoint page.");
                     Check(XenoMenuLayout.ApplicationMenu(XenoSurfaceEnum.Tray)[0].Header == "About Xeno Agent", "macOS application menu should name the agent.");
                 }),
+                Case(suite, "TrayMenuHasHelpSubmenu", "Tray menu has a Help submenu with documentation, changelog, issues, Discord, logs, and the data folder", () =>
+                {
+                    XenoMenuEntry? help = XenoMenuLayout.TrayMenu().FirstOrDefault(item => item.Kind == XenoMenuEntryKindEnum.Submenu && item.Header == "Help");
+                    Check(help != null, "The tray menu has no Help submenu.");
+                    List<XenoCommandEnum> helpCommands = XenoMenuLayout.Commands(new[] { help! });
+                    foreach (XenoCommandEnum required in new[] { XenoCommandEnum.Documentation, XenoCommandEnum.Changelog, XenoCommandEnum.ReportIssue, XenoCommandEnum.Community, XenoCommandEnum.GoLogs, XenoCommandEnum.RevealDataFolder })
+                    {
+                        Check(helpCommands.Contains(required), "Tray Help is missing " + required + ".");
+                    }
+
+                    Check(XenoCommandAvailability.LinkFor(XenoCommandEnum.Community) == "https://discord.gg/tRAN8HgvK5", "Discord link is wrong: " + XenoCommandAvailability.LinkFor(XenoCommandEnum.Community));
+                    Check(XenoCommandAvailability.LinkFor(XenoCommandEnum.Changelog) == Xeno.Client.Hosting.XenoProduct.ChangelogUrl, "Changelog link is wrong.");
+                    Check(help!.Children.Any(item => item.Command == XenoCommandEnum.Community && item.Header == "Join the Discord Server"), "Discord item label is wrong.");
+                    List<XenoMenuEntry> tray = XenoMenuLayout.TrayMenu();
+                    Check(tray[tray.Count - 2].Command == XenoCommandEnum.About && tray[tray.Count - 1].Command == XenoCommandEnum.Quit, "The tray menu should end with About and Quit.");
+
+                    foreach (bool isMacOS in new[] { true, false })
+                    {
+                        foreach (XenoSurfaceEnum surface in new[] { XenoSurfaceEnum.Desktop, XenoSurfaceEnum.Terminal })
+                        {
+                            List<XenoCommandEnum> menuBar = XenoMenuLayout.Commands(XenoMenuLayout.MenuBar(surface, isMacOS));
+                            Check(menuBar.Contains(XenoCommandEnum.Changelog) && menuBar.Contains(XenoCommandEnum.Community), surface + " Help should offer What's New and Discord.");
+                        }
+                    }
+                }),
+                Case(suite, "TraySignInOnlyWhenSignedOut", "Tray Sign In is enabled only while this computer is signed out", () =>
+                {
+                    Check(XenoMenuLayout.Commands(XenoMenuLayout.TrayMenu()).Contains(XenoCommandEnum.SignIn), "The tray menu has no Sign In item.");
+                    Check(!XenoCommandAvailability.IsEnabledInTray(XenoCommandEnum.SignIn, null), "Sign In should wait for status.");
+                    Check(XenoCommandAvailability.IsEnabledInTray(XenoCommandEnum.SignIn, new ClientStatusSnapshot { Status = ClientStatusEnum.NotSignedIn }), "Sign In should be enabled when signed out.");
+                    Check(!XenoCommandAvailability.IsEnabledInTray(XenoCommandEnum.SignIn, new ClientStatusSnapshot { Status = ClientStatusEnum.Connected, HasCredential = true, Running = true }), "Sign In should be disabled when signed in.");
+                    Check(XenoCommandAvailability.IsEnabled(XenoCommandEnum.SignIn, new ClientStatusSnapshot { Status = ClientStatusEnum.Connected, HasCredential = true, Running = true }), "The desktop app should keep Sign In available for signing in again.");
+                    Check(XenoCommandAvailability.IsEnabledInTray(XenoCommandEnum.Community, null) && XenoCommandAvailability.IsEnabledInTray(XenoCommandEnum.GoLogs, null), "Help items should always be available.");
+                }),
                 Case(suite, "TrayMenuOpensSettings", "Tray menus offer Settings, which is always available", () =>
                 {
                     Check(XenoMenuLayout.Commands(XenoMenuLayout.TrayMenu()).Contains(XenoCommandEnum.Settings), "The tray menu has no Settings item.");

@@ -274,12 +274,15 @@ when the editor exits.
 The tray agent (`xeno-tray`, shown as **Xeno Agent**) lives in the macOS menu bar or the Windows and Linux
 notification area. Its menu offers:
 
+- The running version, for example `Xeno Agent 0.4.2`
 - The status line, which also shows the local endpoint address when the local inference server is enabled, for example `Xeno: Connected - local endpoint 127.0.0.1:11435, 2 of 2 providers healthy`
 - Open Xeno Desktop (the desktop app)
 - Open Xeno Terminal (the terminal app, in a new terminal window)
 - Open Web Dashboard
-- Settings (the desktop app's Xeno Settings window)
 - Start Client, Stop Client, and Restart Client
+- Sign In... (enabled only while this computer is signed out; opens the desktop app's General page)
+- Settings (the desktop app's Xeno Settings window)
+- Help: Xeno Documentation, What's New (the changelog), Report an Issue..., Join the Discord Server, Show Logs (the desktop app's Logs page), and Show Data Folder
 - About Xeno Agent, and Quit Xeno, which quits all of Xeno: it stops the client (in the background or in a terminal from `run-client`), closes the desktop app and any terminal apps, then quits the agent
 
 On Windows and Linux, clicking the icon opens the desktop app. On macOS, the agent has its own application menu and

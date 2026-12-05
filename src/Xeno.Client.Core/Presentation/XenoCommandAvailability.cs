@@ -49,6 +49,20 @@ namespace Xeno.Client.Presentation
         }
 
         /// <summary>
+        /// Determine whether a command is enabled in the tray agent's menu. The tray follows <see cref="IsEnabled"/>,
+        /// except that Sign In is offered only while this computer is signed out (the desktop app and terminal app keep
+        /// it available for signing in again).
+        /// </summary>
+        /// <param name="command">Command.</param>
+        /// <param name="snapshot">Current status, or null when unknown.</param>
+        /// <returns>True when enabled.</returns>
+        public static bool IsEnabledInTray(XenoCommandEnum command, ClientStatusSnapshot? snapshot)
+        {
+            if (command == XenoCommandEnum.SignIn) return snapshot != null && snapshot.Status == ClientStatusEnum.NotSignedIn;
+            return IsEnabled(command, snapshot);
+        }
+
+        /// <summary>
         /// Status line text for menus and tooltips, for example "Xeno: Connected".
         /// </summary>
         /// <param name="snapshot">Current status, or null when unknown.</param>
@@ -124,6 +138,7 @@ namespace Xeno.Client.Presentation
                 case XenoCommandEnum.Documentation: return Hosting.XenoProduct.DocumentationUrl;
                 case XenoCommandEnum.ReportIssue: return Hosting.XenoProduct.IssuesUrl;
                 case XenoCommandEnum.Community: return Hosting.XenoProduct.CommunityUrl;
+                case XenoCommandEnum.Changelog: return Hosting.XenoProduct.ChangelogUrl;
                 default: return null;
             }
         }
@@ -162,7 +177,8 @@ namespace Xeno.Client.Presentation
                 case XenoCommandEnum.KeyboardShortcuts: return "Keyboard Shortcuts";
                 case XenoCommandEnum.Documentation: return "Xeno Documentation";
                 case XenoCommandEnum.ReportIssue: return "Report an Issue";
-                case XenoCommandEnum.Community: return "Xeno Community";
+                case XenoCommandEnum.Community: return "Join the Discord Server";
+                case XenoCommandEnum.Changelog: return "What's New";
                 case XenoCommandEnum.CommandPalette: return "Command Palette";
                 default: return command.ToString();
             }
