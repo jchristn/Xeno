@@ -262,7 +262,8 @@ namespace Test.Shared
                         LocalUsageTestSuites.CliResult ok = await LocalUsageTestSuites.RunCliAsync(home.Directory, "provider", "pull", ProviderName, "phi3", "--advertise").ConfigureAwait(false);
                         Check(ok.ExitCode == 0, "The pull failed: " + ok.Output + ok.Error);
                         Check(ok.Output.Contains("Pulled phi3 onto " + ProviderName, StringComparison.Ordinal) && ok.Output.Contains("Advertised phi3", StringComparison.Ordinal), "The pull did not report success: " + ok.Output);
-                        Check(ok.Output.Contains("phi3: ", StringComparison.Ordinal) && !ok.Output.Contains("\r", StringComparison.Ordinal), "Redirected output should use plain progress lines: " + ok.Output);
+                        // Windows ends lines with \r\n; only a bare \r (the in-place redraw) means plain lines were not used.
+                        Check(ok.Output.Contains("phi3: ", StringComparison.Ordinal) && !ok.Output.Replace("\r\n", "\n", StringComparison.Ordinal).Contains('\r', StringComparison.Ordinal), "Redirected output should use plain progress lines: " + ok.Output);
                         Check(ProviderModelManager.IsAdvertised(ClientSettings.Load().Runners.Single(), "phi3"), "The pulled model was not advertised.");
 
                         LocalUsageTestSuites.CliResult failed = await LocalUsageTestSuites.RunCliAsync(home.Directory, "provider", "pull", ProviderName, "missing-model").ConfigureAwait(false);
