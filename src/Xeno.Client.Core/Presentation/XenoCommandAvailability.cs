@@ -73,25 +73,24 @@ namespace Xeno.Client.Presentation
         }
 
         /// <summary>
-        /// Status line for the tray agent: the status line plus the local endpoint address when the listener is enabled,
-        /// for example "Xeno: Connected - local endpoint 127.0.0.1:11435".
+        /// Status line for the tray agent: the client status, plus the local endpoint address when the listener is
+        /// enabled, for example "Connected, local endpoint 127.0.0.1:11435". The version line above it already names
+        /// Xeno, so there is no "Xeno:" prefix.
         /// </summary>
         /// <param name="snapshot">Current status, or null when unknown.</param>
         /// <returns>Status line.</returns>
         public static string TrayStatusLine(ClientStatusSnapshot? snapshot)
         {
-            string line = StatusLine(snapshot);
-            if (snapshot == null || !snapshot.LocalInferenceEnabled) return line;
+            if (snapshot == null) return "Checking...";
+            string line = snapshot.StatusText;
+            if (!snapshot.LocalInferenceEnabled) return line;
             string endpoint = snapshot.LocalInferenceUrl ?? String.Empty;
             int scheme = endpoint.IndexOf("://", StringComparison.Ordinal);
             if (scheme >= 0) endpoint = endpoint.Substring(scheme + 3);
             endpoint = endpoint.TrimEnd('/');
             if (endpoint.Length == 0) return line;
-            if (!snapshot.LocalInferenceListening) return line + " - local endpoint " + endpoint + " (not running)";
-            string health = snapshot.LocalInferenceRoutableBackends > 0
-                ? ", " + snapshot.LocalInferenceHealthyBackends.ToString(System.Globalization.CultureInfo.InvariantCulture) + " of " + snapshot.LocalInferenceRoutableBackends.ToString(System.Globalization.CultureInfo.InvariantCulture) + " providers healthy"
-                : String.Empty;
-            return line + " - local endpoint " + endpoint + health;
+            line = line + ", local endpoint " + endpoint;
+            return snapshot.LocalInferenceListening ? line : line + " (not running)";
         }
 
         /// <summary>

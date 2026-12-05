@@ -470,12 +470,12 @@ namespace Test.Shared
                 Case(suite, "TrayShowsLocalEndpointUrl", "The tray status line names the local endpoint when the listener is enabled", () =>
                 {
                     ClientStatusSnapshot disabled = new ClientStatusSnapshot { StatusText = "Connected", LocalInferenceEnabled = false, LocalInferenceUrl = "http://127.0.0.1:11435" };
-                    Check(XenoCommandAvailability.TrayStatusLine(disabled) == "Xeno: Connected", "Disabled listener changed the status line.");
+                    Check(XenoCommandAvailability.TrayStatusLine(disabled) == "Connected", "Disabled listener changed the status line.");
                     ClientStatusSnapshot listening = new ClientStatusSnapshot { StatusText = "Connected", LocalInferenceEnabled = true, LocalInferenceListening = true, LocalInferenceUrl = "http://127.0.0.1:11435/" };
-                    Check(XenoCommandAvailability.TrayStatusLine(listening) == "Xeno: Connected - local endpoint 127.0.0.1:11435", "Listening status line is wrong: " + XenoCommandAvailability.TrayStatusLine(listening));
+                    Check(XenoCommandAvailability.TrayStatusLine(listening) == "Connected, local endpoint 127.0.0.1:11435", "Listening status line is wrong: " + XenoCommandAvailability.TrayStatusLine(listening));
                     ClientStatusSnapshot stopped = new ClientStatusSnapshot { StatusText = "Stopped", LocalInferenceEnabled = true, LocalInferenceListening = false, LocalInferenceUrl = "http://127.0.0.1:11435" };
                     Check(XenoCommandAvailability.TrayStatusLine(stopped).EndsWith("(not running)", StringComparison.Ordinal), "Stopped listener was not marked.");
-                    Check(XenoCommandAvailability.TrayStatusLine(null) == "Xeno: checking...", "Unknown status changed.");
+                    Check(XenoCommandAvailability.TrayStatusLine(null) == "Checking...", "Unknown status changed.");
                 })
             });
         }

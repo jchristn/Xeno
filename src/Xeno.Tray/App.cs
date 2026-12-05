@@ -250,7 +250,7 @@ namespace Xeno.Tray
         private async Task RefreshAsync()
         {
             _Status = await Task.Run(() => _Workspace.GetStatus()).ConfigureAwait(true);
-            if (_Tray != null) _Tray.ToolTipText = XenoProduct.TrayName + " - " + XenoCommandAvailability.TrayStatusLine(_Status).Substring("Xeno: ".Length);
+            if (_Tray != null) _Tray.ToolTipText = XenoProduct.TrayName + " - " + XenoCommandAvailability.TrayStatusLine(_Status);
             _Menus?.Refresh();
         }
 

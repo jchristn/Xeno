@@ -378,10 +378,10 @@ namespace Test.Shared
                     Check(!XenoCharts.LocalEndpointTraffic(new List<LocalInferenceRequestRecord>(), now).HasData, "An empty chart claims data.");
                     return Task.CompletedTask;
                 }),
-                Case(suite, "TrayShowsBackendHealth", "The tray status line adds provider health when the listener runs", () =>
+                Case(suite, "TrayOmitsBackendHealth", "The tray status line names the local endpoint without provider health", () =>
                 {
                     ClientStatusSnapshot status = new ClientStatusSnapshot { StatusText = "Connected", LocalInferenceEnabled = true, LocalInferenceListening = true, LocalInferenceUrl = "http://127.0.0.1:11435", LocalInferenceRoutableBackends = 2, LocalInferenceHealthyBackends = 1 };
-                    Check(XenoCommandAvailability.TrayStatusLine(status) == "Xeno: Connected - local endpoint 127.0.0.1:11435, 1 of 2 providers healthy", "Tray line is wrong: " + XenoCommandAvailability.TrayStatusLine(status));
+                    Check(XenoCommandAvailability.TrayStatusLine(status) == "Connected, local endpoint 127.0.0.1:11435", "Tray line should name the endpoint without provider health: " + XenoCommandAvailability.TrayStatusLine(status));
                     return Task.CompletedTask;
                 })
             });
