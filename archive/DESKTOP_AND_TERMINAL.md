@@ -274,7 +274,7 @@ when the editor exits.
 The tray agent (`xeno-tray`, shown as **Xeno Agent**) lives in the macOS menu bar or the Windows and Linux
 notification area. Its menu offers:
 
-- The running version, for example `Xeno Agent 0.4.2`
+- The running version, for example `Xeno v0.4.2`
 - The status line, which also shows the local endpoint address when the local inference server is enabled, for example `Connected, local endpoint 127.0.0.1:11435`
 - Open Xeno Desktop (the desktop app)
 - Open Xeno Terminal (the terminal app, in a new terminal window)

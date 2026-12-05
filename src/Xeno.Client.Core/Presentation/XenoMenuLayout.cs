@@ -181,12 +181,12 @@ namespace Xeno.Client.Presentation
         }
 
         /// <summary>
-        /// The tray menu's first line: the agent's name and running version, like the Mux and Armada trays.
+        /// The tray menu's first line: the product name and running version.
         /// </summary>
-        /// <returns>Version line, for example "Xeno Agent 0.4.2".</returns>
+        /// <returns>Version line, for example "Xeno v0.4.2".</returns>
         public static string TrayVersionLine()
         {
-            return Xeno.Client.Hosting.XenoProduct.TrayName + " " + Xeno.Client.Hosting.XenoProduct.Version;
+            return Xeno.Client.Hosting.XenoProduct.Name + " v" + Xeno.Client.Hosting.XenoProduct.Version;
         }
 
         /// <summary>
