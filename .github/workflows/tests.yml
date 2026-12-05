@@ -54,10 +54,15 @@ jobs:
       - name: Run console tests
         run: dotnet run --project src/Test.Automated --no-build -- --results results-automated.json
 
+      # The xUnit and NUnit hosts run the same Test.Shared descriptors as Test.Automated. Every OS runs the suite
+      # once through Test.Automated; the two framework hosts run on Linux only, so each still runs on every commit
+      # without tripling the Windows and macOS jobs.
       - name: Run xUnit tests
+        if: runner.os == 'Linux'
         run: dotnet test src/Test.Xunit --no-build
 
       - name: Run NUnit tests
+        if: runner.os == 'Linux'
         run: dotnet test src/Test.Nunit --no-build
 
       - name: Run C# SDK tests
